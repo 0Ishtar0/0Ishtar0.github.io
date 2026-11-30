@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="zh-cn" dir="ltr">
+    <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="从数据价值、结构化生成和多维评价，到开放世界中的持续适应，阅读四篇ICLR 2027高分投稿">
+<title>论文阅读19：小说预训练、轨迹匹配、材料生成与持续图像取证</title>
+
+
+<link rel="canonical" href="http://localhost:1313/post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+
+
+<link rel="stylesheet" href="/scss/style.min.e62e09c60ba428a627e03568fa3df938f6a8224f815b5846f00816c17d4a0be4.css"><meta property='og:title' content="论文阅读19：小说预训练、轨迹匹配、材料生成与持续图像取证">
+<meta property='og:description' content="从数据价值、结构化生成和多维评价，到开放世界中的持续适应，阅读四篇ICLR 2027高分投稿">
+<meta property='og:url' content='http://localhost:1313/post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/'>
+<meta property='og:site_name' content='0Ishtar0'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='大语言模型' /><meta property='article:tag' content='流匹配' /><meta property='article:tag' content='材料生成' /><meta property='article:tag' content='持续学习' /><meta property='article:tag' content='图像取证' /><meta property='article:tag' content='论文阅读' /><meta property='article:published_time' content='2026-11-27T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2026-11-27T00:00:00&#43;00:00'/>
+<meta name="twitter:title" content="论文阅读19：小说预训练、轨迹匹配、材料生成与持续图像取证">
+<meta name="twitter:description" content="从数据价值、结构化生成和多维评价，到开放世界中的持续适应，阅读四篇ICLR 2027高分投稿">
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        <figure class="site-avatar">
+                <a href="/">
+                    <img src="/img/avatar.png" 
+                        width="460"
+                        height="460"
+                        class="site-logo"
+                        loading="lazy"
+                        alt="Avatar">
+                </a>
+                
+                    <span class="emoji">🌙</span>
+                
+            </figure>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">0Ishtar0</a></h1>
+            <h2 class="site-description">我来自大河</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='https://github.com/0Ishtar0'
+                        
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>首页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/archives/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>归档</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/search/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>搜索</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/links/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>链接</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span></span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title"></h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ol>
+    <li><a href="#文章列表">文章列表</a></li>
+    <li><a href="#books-copyright-and-the-future-of-foundation-models-an-empirical-study-of-fiction-in-pretraining">Books, Copyright, and the Future of Foundation Models: An Empirical Study of Fiction in Pretraining</a>
+      <ol>
+        <li><a href="#研究动机">研究动机</a></li>
+        <li><a href="#背景介绍">背景介绍</a>
+          <ol>
+            <li><a href="#数据配方改变的是训练分布">数据配方改变的是训练分布</a></li>
+            <li><a href="#公版小说与当代小说">公版小说与当代小说</a></li>
+          </ol>
+        </li>
+        <li><a href="#方法固定预算比较不同小说来源">方法：固定预算，比较不同小说来源</a>
+          <ol>
+            <li><a href="#1-构造可比较的预训练配方">1. 构造可比较的预训练配方</a></li>
+            <li><a href="#2-将能力评价拆成不同任务">2. 将能力评价拆成不同任务</a></li>
+            <li><a href="#3-分析小说与其他文本的差异">3. 分析小说与其他文本的差异</a></li>
+            <li><a href="#4-通过原始小说构造合成训练数据">4. 通过原始小说构造合成训练数据</a></li>
+          </ol>
+        </li>
+        <li><a href="#实验">实验</a>
+          <ol>
+            <li><a href="#当代小说的收益集中在创意写作">当代小说的收益集中在创意写作</a></li>
+            <li><a href="#公版语料的差异来自哪些方面">公版语料的差异来自哪些方面</a></li>
+            <li><a href="#合成小说保留了写作收益">合成小说保留了写作收益</a></li>
+            <li><a href="#能力收益与来源追踪可以分离">能力收益与来源追踪可以分离</a></li>
+          </ol>
+        </li>
+        <li><a href="#阅读思考">阅读思考</a></li>
+      </ol>
+    </li>
+    <li><a href="#trajectory-matching-discrete-flow-matching-with-structured-actions">Trajectory Matching: Discrete Flow Matching with Structured Actions</a>
+      <ol>
+        <li><a href="#研究动机-1">研究动机</a></li>
+        <li><a href="#背景介绍-1">背景介绍</a>
+          <ol>
+            <li><a href="#连续时间离散生成">连续时间离散生成</a></li>
+            <li><a href="#为什么只给端点还不够">为什么只给端点还不够</a></li>
+          </ol>
+        </li>
+        <li><a href="#方法">方法</a>
+          <ol>
+            <li><a href="#1-用合法轨迹描述生成过程">1. 用合法轨迹描述生成过程</a></li>
+            <li><a href="#2-随机安排动作发生时间">2. 随机安排动作发生时间</a></li>
+            <li><a href="#3-写出轨迹条件下的目标速率">3. 写出轨迹条件下的目标速率</a></li>
+            <li><a href="#4-从轨迹条件速率学习边缘速率">4. 从轨迹条件速率学习边缘速率</a></li>
+            <li><a href="#5-对多条可能路线进行平均">5. 对多条可能路线进行平均</a></li>
+          </ol>
+        </li>
+        <li><a href="#简单算法展示">简单算法展示</a></li>
+        <li><a href="#实验-1">实验</a>
+          <ol>
+            <li><a href="#不同动作空间对应不同生成方式">不同动作空间对应不同生成方式</a></li>
+            <li><a href="#结构有效性与分布匹配">结构有效性与分布匹配</a></li>
+            <li><a href="#较少采样步数时的优势">较少采样步数时的优势</a></li>
+            <li><a href="#从已有子结构继续生成">从已有子结构继续生成</a></li>
+          </ol>
+        </li>
+        <li><a href="#阅读思考-1">阅读思考</a></li>
+      </ol>
+    </li>
+    <li><a href="#what-defines-a-high-quality-generated-material-stress-testing-generative-models-on-amorphous-matter">What Defines a High-Quality Generated Material? Stress-Testing Generative Models on Amorphous Matter</a>
+      <ol>
+        <li><a href="#研究动机-2">研究动机</a></li>
+        <li><a href="#背景介绍-2">背景介绍</a>
+          <ol>
+            <li><a href="#将任务理解为带约束的三维结构生成">将任务理解为带约束的三维结构生成</a></li>
+            <li><a href="#特征相似为什么可能遗漏关键错误">特征相似为什么可能遗漏关键错误</a></li>
+          </ol>
+        </li>
+        <li><a href="#方法分别检查样本质量分布覆盖和生成成本">方法：分别检查样本质量、分布覆盖和生成成本</a>
+          <ol>
+            <li><a href="#1-在小数据条件下比较生成能力">1. 在小数据条件下比较生成能力</a></li>
+            <li><a href="#2-同时检查局部特征任务性质与分布覆盖">2. 同时检查局部特征、任务性质与分布覆盖</a></li>
+            <li><a href="#3-用参考数据的自然波动解释误差">3. 用参考数据的自然波动解释误差</a></li>
+            <li><a href="#4-将生成成功率与成功后的质量分开报告">4. 将生成成功率与成功后的质量分开报告</a></li>
+          </ol>
+        </li>
+        <li><a href="#实验-2">实验</a>
+          <ol>
+            <li><a href="#统计特征接近任务性质仍存在明显偏差">统计特征接近，任务性质仍存在明显偏差</a></li>
+            <li><a href="#通过基本检查与获得可用样本是两个阶段">通过基本检查与获得可用样本是两个阶段</a></li>
+            <li><a href="#扩大数据规模后模型仍能继续改善">扩大数据规模后，模型仍能继续改善</a></li>
+          </ol>
+        </li>
+        <li><a href="#阅读思考-2">阅读思考</a></li>
+      </ol>
+    </li>
+    <li><a href="#evidence-is-all-you-needbut-not-forever-open-world-continual-image-forensics">Evidence Is All You Need—But Not Forever: Open-World Continual Image Forensics</a>
+      <ol>
+        <li><a href="#研究动机-3">研究动机</a></li>
+        <li><a href="#背景介绍-3">背景介绍</a>
+          <ol>
+            <li><a href="#开放世界中的变化发生在哪里">开放世界中的变化发生在哪里</a></li>
+            <li><a href="#第三节的例子旧分类器遗漏了什么">第三节的例子：旧分类器遗漏了什么</a></li>
+          </ol>
+        </li>
+        <li><a href="#方法-1">方法</a>
+          <ol>
+            <li><a href="#1-在冻结表示上学习判别修正">1. 在冻结表示上学习判别修正</a></li>
+            <li><a href="#2-历史估计类内变化当前样本估计类别差异">2. 历史估计类内变化，当前样本估计类别差异</a></li>
+            <li><a href="#3-通过一个统计目标求解修正">3. 通过一个统计目标求解修正</a></li>
+            <li><a href="#4-对失效的固定贡献进行暂停与恢复">4. 对失效的固定贡献进行暂停与恢复</a></li>
+            <li><a href="#5-从统计中移除指定历史窗口">5. 从统计中移除指定历史窗口</a></li>
+          </ol>
+        </li>
+        <li><a href="#简单算法展示-1">简单算法展示</a></li>
+        <li><a href="#实验-3">实验</a>
+          <ol>
+            <li><a href="#基础检测器与少样本适应">基础检测器与少样本适应</a></li>
+            <li><a href="#相同当前标签预算下历史统计是否有用">相同当前标签预算下，历史统计是否有用</a></li>
+            <li><a href="#持续适应之后还能保留多少旧任务能力">持续适应之后，还能保留多少旧任务能力</a></li>
+            <li><a href="#旧贡献何时应该暂停又为何需要恢复">旧贡献何时应该暂停，又为何需要恢复</a></li>
+          </ol>
+        </li>
+        <li><a href="#阅读思考-3">阅读思考</a></li>
+      </ol>
+    </li>
+    <li><a href="#四篇文章的联系">四篇文章的联系</a></li>
+  </ol>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/">论文阅读19：小说预训练、轨迹匹配、材料生成与持续图像取证</a>
+        </h2>
+    
+        
+        <h3 class="article-subtitle">
+            从数据价值、结构化生成和多维评价，到开放世界中的持续适应，阅读四篇ICLR 2027高分投稿
+        </h3>
+        
+    </div>
+
+    
+    
+    
+    
+    
+    
+    
+    <footer class="article-meta">
+        
+            <div class="inline-meta">
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                    <time class="article-time--published" datetime='2026-11-27T00:00:00Z'>2026-11-27</time>
+                
+
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                    <time class="article-time--reading">
+                        
+                    </time>
+                
+            </div>
+        
+
+        
+
+        
+    </footer>
+    
+</div>
+
+</header>
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span></span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ol>
+    <li><a href="#文章列表">文章列表</a></li>
+    <li><a href="#books-copyright-and-the-future-of-foundation-models-an-empirical-study-of-fiction-in-pretraining">Books, Copyright, and the Future of Foundation Models: An Empirical Study of Fiction in Pretraining</a>
+      <ol>
+        <li><a href="#研究动机">研究动机</a></li>
+        <li><a href="#背景介绍">背景介绍</a>
+          <ol>
+            <li><a href="#数据配方改变的是训练分布">数据配方改变的是训练分布</a></li>
+            <li><a href="#公版小说与当代小说">公版小说与当代小说</a></li>
+          </ol>
+        </li>
+        <li><a href="#方法固定预算比较不同小说来源">方法：固定预算，比较不同小说来源</a>
+          <ol>
+            <li><a href="#1-构造可比较的预训练配方">1. 构造可比较的预训练配方</a></li>
+            <li><a href="#2-将能力评价拆成不同任务">2. 将能力评价拆成不同任务</a></li>
+            <li><a href="#3-分析小说与其他文本的差异">3. 分析小说与其他文本的差异</a></li>
+            <li><a href="#4-通过原始小说构造合成训练数据">4. 通过原始小说构造合成训练数据</a></li>
+          </ol>
+        </li>
+        <li><a href="#实验">实验</a>
+          <ol>
+            <li><a href="#当代小说的收益集中在创意写作">当代小说的收益集中在创意写作</a></li>
+            <li><a href="#公版语料的差异来自哪些方面">公版语料的差异来自哪些方面</a></li>
+            <li><a href="#合成小说保留了写作收益">合成小说保留了写作收益</a></li>
+            <li><a href="#能力收益与来源追踪可以分离">能力收益与来源追踪可以分离</a></li>
+          </ol>
+        </li>
+        <li><a href="#阅读思考">阅读思考</a></li>
+      </ol>
+    </li>
+    <li><a href="#trajectory-matching-discrete-flow-matching-with-structured-actions">Trajectory Matching: Discrete Flow Matching with Structured Actions</a>
+      <ol>
+        <li><a href="#研究动机-1">研究动机</a></li>
+        <li><a href="#背景介绍-1">背景介绍</a>
+          <ol>
+            <li><a href="#连续时间离散生成">连续时间离散生成</a></li>
+            <li><a href="#为什么只给端点还不够">为什么只给端点还不够</a></li>
+          </ol>
+        </li>
+        <li><a href="#方法">方法</a>
+          <ol>
+            <li><a href="#1-用合法轨迹描述生成过程">1. 用合法轨迹描述生成过程</a></li>
+            <li><a href="#2-随机安排动作发生时间">2. 随机安排动作发生时间</a></li>
+            <li><a href="#3-写出轨迹条件下的目标速率">3. 写出轨迹条件下的目标速率</a></li>
+            <li><a href="#4-从轨迹条件速率学习边缘速率">4. 从轨迹条件速率学习边缘速率</a></li>
+            <li><a href="#5-对多条可能路线进行平均">5. 对多条可能路线进行平均</a></li>
+          </ol>
+        </li>
+        <li><a href="#简单算法展示">简单算法展示</a></li>
+        <li><a href="#实验-1">实验</a>
+          <ol>
+            <li><a href="#不同动作空间对应不同生成方式">不同动作空间对应不同生成方式</a></li>
+            <li><a href="#结构有效性与分布匹配">结构有效性与分布匹配</a></li>
+            <li><a href="#较少采样步数时的优势">较少采样步数时的优势</a></li>
+            <li><a href="#从已有子结构继续生成">从已有子结构继续生成</a></li>
+          </ol>
+        </li>
+        <li><a href="#阅读思考-1">阅读思考</a></li>
+      </ol>
+    </li>
+    <li><a href="#what-defines-a-high-quality-generated-material-stress-testing-generative-models-on-amorphous-matter">What Defines a High-Quality Generated Material? Stress-Testing Generative Models on Amorphous Matter</a>
+      <ol>
+        <li><a href="#研究动机-2">研究动机</a></li>
+        <li><a href="#背景介绍-2">背景介绍</a>
+          <ol>
+            <li><a href="#将任务理解为带约束的三维结构生成">将任务理解为带约束的三维结构生成</a></li>
+            <li><a href="#特征相似为什么可能遗漏关键错误">特征相似为什么可能遗漏关键错误</a></li>
+          </ol>
+        </li>
+        <li><a href="#方法分别检查样本质量分布覆盖和生成成本">方法：分别检查样本质量、分布覆盖和生成成本</a>
+          <ol>
+            <li><a href="#1-在小数据条件下比较生成能力">1. 在小数据条件下比较生成能力</a></li>
+            <li><a href="#2-同时检查局部特征任务性质与分布覆盖">2. 同时检查局部特征、任务性质与分布覆盖</a></li>
+            <li><a href="#3-用参考数据的自然波动解释误差">3. 用参考数据的自然波动解释误差</a></li>
+            <li><a href="#4-将生成成功率与成功后的质量分开报告">4. 将生成成功率与成功后的质量分开报告</a></li>
+          </ol>
+        </li>
+        <li><a href="#实验-2">实验</a>
+          <ol>
+            <li><a href="#统计特征接近任务性质仍存在明显偏差">统计特征接近，任务性质仍存在明显偏差</a></li>
+            <li><a href="#通过基本检查与获得可用样本是两个阶段">通过基本检查与获得可用样本是两个阶段</a></li>
+            <li><a href="#扩大数据规模后模型仍能继续改善">扩大数据规模后，模型仍能继续改善</a></li>
+          </ol>
+        </li>
+        <li><a href="#阅读思考-2">阅读思考</a></li>
+      </ol>
+    </li>
+    <li><a href="#evidence-is-all-you-needbut-not-forever-open-world-continual-image-forensics">Evidence Is All You Need—But Not Forever: Open-World Continual Image Forensics</a>
+      <ol>
+        <li><a href="#研究动机-3">研究动机</a></li>
+        <li><a href="#背景介绍-3">背景介绍</a>
+          <ol>
+            <li><a href="#开放世界中的变化发生在哪里">开放世界中的变化发生在哪里</a></li>
+            <li><a href="#第三节的例子旧分类器遗漏了什么">第三节的例子：旧分类器遗漏了什么</a></li>
+          </ol>
+        </li>
+        <li><a href="#方法-1">方法</a>
+          <ol>
+            <li><a href="#1-在冻结表示上学习判别修正">1. 在冻结表示上学习判别修正</a></li>
+            <li><a href="#2-历史估计类内变化当前样本估计类别差异">2. 历史估计类内变化，当前样本估计类别差异</a></li>
+            <li><a href="#3-通过一个统计目标求解修正">3. 通过一个统计目标求解修正</a></li>
+            <li><a href="#4-对失效的固定贡献进行暂停与恢复">4. 对失效的固定贡献进行暂停与恢复</a></li>
+            <li><a href="#5-从统计中移除指定历史窗口">5. 从统计中移除指定历史窗口</a></li>
+          </ol>
+        </li>
+        <li><a href="#简单算法展示-1">简单算法展示</a></li>
+        <li><a href="#实验-3">实验</a>
+          <ol>
+            <li><a href="#基础检测器与少样本适应">基础检测器与少样本适应</a></li>
+            <li><a href="#相同当前标签预算下历史统计是否有用">相同当前标签预算下，历史统计是否有用</a></li>
+            <li><a href="#持续适应之后还能保留多少旧任务能力">持续适应之后，还能保留多少旧任务能力</a></li>
+            <li><a href="#旧贡献何时应该暂停又为何需要恢复">旧贡献何时应该暂停，又为何需要恢复</a></li>
+          </ol>
+        </li>
+        <li><a href="#阅读思考-3">阅读思考</a></li>
+      </ol>
+    </li>
+    <li><a href="#四篇文章的联系">四篇文章的联系</a></li>
+  </ol>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <h2 id="文章列表">文章列表
+</h2><ol>
+<li><a class="link" href="https://openreview.net/forum?id=NpBFkL2BTm"  target="_blank" rel="noopener"
+    >Books, Copyright, and the Future of Foundation Models: An Empirical Study of Fiction in Pretraining【ICLR 2027投稿】</a>。</li>
+<li><a class="link" href="https://arxiv.org/abs/2610.32602"  target="_blank" rel="noopener"
+    >Trajectory Matching: Discrete Flow Matching with Structured Actions【ICLR 2027投稿】</a>，Niklas Kemper、Marten Lienen、David Lüdke、Stephan Günnemann。</li>
+<li><a class="link" href="https://openreview.net/forum?id=PTsclw583x"  target="_blank" rel="noopener"
+    >What Defines a High-Quality Generated Material? Stress-Testing Generative Models on Amorphous Matter【ICLR 2027投稿】</a>。</li>
+<li><a class="link" href="https://openreview.net/forum?id=ErDssTAXQA"  target="_blank" rel="noopener"
+    >Evidence Is All You Need—But Not Forever: Open-World Continual Image Forensics【ICLR 2027投稿】</a>。</li>
+</ol>
+<p>这次阅读的四篇文章围绕四个问题展开：<strong>什么数据对模型有用，怎样生成带有结构约束的对象，如何判断生成结果的质量，以及环境变化后怎样更新模型。</strong></p>
+<p>第一篇比较不同小说语料对语言模型能力的影响；第二篇让离散流匹配沿着合法动作逐步生成结构；第三篇以非晶材料为测试场景，检查统计上相似的样本是否具有合适的实际性质，以及得到这些样本需要多少次生成。</p>
+<p>第四篇讨论持续变化的图像取证任务：新生成器、压缩和截图会改变真假图像之间的差异，检测器需要利用历史数据和少量新标签更新判断，并暂停已经失效的旧线索。</p>
+<hr>
+<h2 id="books-copyright-and-the-future-of-foundation-models-an-empirical-study-of-fiction-in-pretraining">Books, Copyright, and the Future of Foundation Models: An Empirical Study of Fiction in Pretraining
+</h2><h3 id="研究动机">研究动机
+</h3><p>书籍长期被视为语言模型的高质量预训练数据。小说尤其包含持续的人物关系、跨段落的事件联系、对话和丰富的语言表达，这些内容与网页问答、新闻、代码具有不同的组织方式。</p>
+<p>但“加入书籍有帮助”仍然过于笼统。小说究竟改善创意写作、常识推理，还是一般指令遵循？年代较早的公版小说与当代小说能否相互替代？如果训练使用的是根据小说生成的合成文本，能力收益和原始作品的可追踪程度又会如何变化？</p>
+<p>这些问题直接影响训练数据的选择。只有知道小说带来了什么能力，才能判断另一种语料能否替代它，以及替代时需要保留哪些内容。</p>
+<p>本文目标：在固定模型规模和训练token预算下，改变小说数据的来源，分别测量能力变化、合成数据的替代效果，以及原始文本的成员推断和提取信号。</p>
+<hr>
+<h3 id="背景介绍">背景介绍
+</h3><h4 id="数据配方改变的是训练分布">数据配方改变的是训练分布
+</h4><p>自回归语言模型通过预测下一个token学习文本分布。训练数据中不同来源的比例，决定模型反复接触哪些词汇、文本结构和任务形式。</p>
+<p>例如，网页教程经常围绕一个明确问题给出操作步骤；小说则可能在较长的上下文中反复出现人物、地点和未完成的事件。两类数据提供的预测规律不同，收益也可能出现在不同任务上。</p>
+<p>因此，评价数据价值需要同时固定训练预算、明确替换了什么数据，并分别观察目标能力。增加5B token小说与用5B token小说替换网页，回答的是不同问题。</p>
+<h4 id="公版小说与当代小说">公版小说与当代小说
+</h4><p>文章使用Harvard Institutional Books中的公版小说，以及Books3中的当代小说。两组语料的出版年份中位数分别为1894年和2012年，语言习惯、题材和数字化过程都有差异。</p>
+<p>两组语料除了版权状态不同，年代、文体和数字化质量也不同。因此，比较结果反映的是两套具体语料的差异，需要结合这些文本特征来理解。</p>
+<hr>
+<h3 id="方法固定预算比较不同小说来源">方法：固定预算，比较不同小说来源
+</h3><p><img alt="网页语料组成、故事生成困惑度与小说出版年代分布，原论文Figure 1" class="gallery-image" data-flex-basis="955px" data-flex-grow="398" height="500" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/image/index/books-data-and-publication-years.png" srcset="/post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/image/index/books-data-and-publication-years_hu_605527123a62f5d9.png 800w, /post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/image/index/books-data-and-publication-years_hu_b87be8c1507b8cf2.png 1600w, /post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/image/index/books-data-and-publication-years.png 1990w" width="1990"></p>
+<p>图左是去掉创意写作后的网页候选池，共191.4B token，各训练配方从中取样；图中比较模型在WritingPrompts故事生成任务上的困惑度，越低越好；图右显示两套小说语料明显不同的出版年代分布。</p>
+<h4 id="1-构造可比较的预训练配方">1. 构造可比较的预训练配方
+</h4><p>作者以WebOrganizer为网页语料，先去除被标注为Creative Writing的文本，再构造嵌套的网页子集。各实验组总量均为185B token，其中B表示十亿：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>配方</th>
+					<th style="text-align: right">网页token</th>
+					<th>小说token</th>
+					<th style="text-align: right">总量</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>NoBooks</td>
+					<td style="text-align: right">185B</td>
+					<td>无额外小说</td>
+					<td style="text-align: right">185B</td>
+			</tr>
+			<tr>
+					<td>Institutional Books</td>
+					<td style="text-align: right">180B</td>
+					<td>5B公版小说</td>
+					<td style="text-align: right">185B</td>
+			</tr>
+			<tr>
+					<td>Books3</td>
+					<td style="text-align: right">180B</td>
+					<td>5B当代小说</td>
+					<td style="text-align: right">185B</td>
+			</tr>
+			<tr>
+					<td>混合书籍</td>
+					<td style="text-align: right">175B</td>
+					<td>两类小说各5B</td>
+					<td style="text-align: right">185B</td>
+			</tr>
+			<tr>
+					<td>Synthetic</td>
+					<td style="text-align: right">180B</td>
+					<td>5B合成小说</td>
+					<td style="text-align: right">185B</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>Books3组中的小说约占总token的2.7%。比较Books3与NoBooks，测量的是在固定预算下用小说替换部分网页的效果；比较Books3与Institutional Books，则进一步控制了小说token数量。</p>
+<p>各组从头训练约1B参数的模型，架构接近Llama-3.2-1B，上下文长度为4096。预训练之后，使用相同的监督微调和直接偏好优化流程，即SFT与DPO，观察预训练数据的差异如何延续到指令模型。</p>
+<h4 id="2-将能力评价拆成不同任务">2. 将能力评价拆成不同任务
+</h4><p>基础模型评价覆盖叙事理解、常识、推理、数学、代码等能力。指令模型主要从三个方面比较：</p>
+<ul>
+<li><strong>一般指令遵循</strong>：AlpacaEval、WildBench和MT-Bench。</li>
+<li><strong>创意写作</strong>：EQ-Bench Creative Writing与LitBench。</li>
+<li><strong>非创意写作</strong>：书信、评论、议论文、操作建议、博客和改写等任务。</li>
+</ul>
+<p>分开报告这些任务，可以看出小说的收益集中在哪里。例如，创意写作提高、指令遵循下降，可能在总平均分中相互抵消。</p>
+<h4 id="3-分析小说与其他文本的差异">3. 分析小说与其他文本的差异
+</h4><p>作者提取62个语言特征，用带L1正则的逻辑回归筛选特征，再训练XGBoost分类器，区分小说与网页、Reddit、数学、代码、论文和新闻。</p>
+<p>区分度较高的特征包括人物与实体的持续出现、共指链、对话、叙事联系、比喻和可读性。共指链描述不同词语如何指向同一个对象，例如姓名、代词和人物称呼之间的联系。较长的共指链要求模型在多个句子之间保持人物身份。</p>
+<p>Books3更突出围绕人物展开的叙事联系和词汇多样性，公版小说则具有更明显的古语和标点风格。这个分析找出了两类文本的差别；要判断其中哪些特征带来了写作收益，还需要改变对应特征后重新训练比较。</p>
+<h4 id="4-通过原始小说构造合成训练数据">4. 通过原始小说构造合成训练数据
+</h4><p>合成流程先提取小说的体裁与情节，再生成新的章节：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">小说 → 体裁与情节摘要 → 结合局部片段生成新章节 → 过滤重合文本
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>具体而言，作者去掉书籍开头1000词和末尾约5%，将正文切成约1500词的伪章节。Llama 3.1 8B Instruct根据书名以及开头、中间、结尾的片段生成体裁与情节摘要；Gemma 3 12B Instruct结合摘要和局部片段，生成1000–2000词的新章节。</p>
+<p>生成时使用不同的提示模板与采样温度，并删除与原语料存在至少连续50词相同片段的章节。最终抽取5B token合成小说，与相同的180B网页token混合训练。</p>
+<p>合成章节仍以原小说的题材、人物关系和情节为基础，但使用新的措辞。作者随后分别检查：这些章节能否带来写作收益，以及训练后的模型还会留下多少原文痕迹。</p>
+<hr>
+<h3 id="实验">实验
+</h3><p><strong>主实验数据集：</strong> 训练语料来自三套数据：WebOrganizer提供网页文本，Harvard Institutional Books提供公版小说，Books3提供当代小说，作者还根据原作生成合成小说作为对照。各组总训练量相同，用于比较语料来源对能力的影响。评测方面，WritingPrompts中的故事文本用于检查叙事预测能力，EQ-Bench Creative Writing用于评价创意写作，AlpacaEval、WildBench和MT-Bench用于检查一般指令遵循。</p>
+<p><img alt="三种预训练配方在12类基础能力上的表现，虚线与点线表示随机猜测水平，原论文Figure 2" class="gallery-image" data-flex-basis="738px" data-flex-grow="307" height="530" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/image/index/books-capability-comparison.png" srcset="/post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/image/index/books-capability-comparison_hu_2b8d9e201a8da1ff.png 800w, /post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/image/index/books-capability-comparison_hu_1eb2770343963f5b.png 1600w, /post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/image/index/books-capability-comparison.png 1630w" width="1630"></p>
+<p>这张图比较尚未进行指令微调的基础模型。Books3的收益主要出现在叙事相关任务，多数通用任务的差距较小。下面进一步看经过相同SFT和DPO之后，三组指令模型的表现。</p>
+<h4 id="当代小说的收益集中在创意写作">当代小说的收益集中在创意写作
+</h4><p>原文Table 1报告指令模型的成对胜率。数值超过50%表示前一个模型更受评价器偏好，误差项为三个训练种子的标准差：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>指标</th>
+					<th style="text-align: right">Books3对NoBooks（%）</th>
+					<th style="text-align: right">Books3对公版小说（%）</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>EQ-Bench创意写作</td>
+					<td style="text-align: right"><strong>78.6 ± 3.9</strong></td>
+					<td style="text-align: right"><strong>91.1 ± 4.5</strong></td>
+			</tr>
+			<tr>
+					<td>AlpacaEval</td>
+					<td style="text-align: right">43.5 ± 2.2</td>
+					<td style="text-align: right">68.1 ± 0.8</td>
+			</tr>
+			<tr>
+					<td>WildBench</td>
+					<td style="text-align: right">42.0 ± 1.7</td>
+					<td style="text-align: right">72.8 ± 2.0</td>
+			</tr>
+			<tr>
+					<td>MT-Bench</td>
+					<td style="text-align: right">46.0 ± 2.0</td>
+					<td style="text-align: right">73.8 ± 3.3</td>
+			</tr>
+			<tr>
+					<td>Prometheus 2非创意写作</td>
+					<td style="text-align: right">46.8 ± 0.1</td>
+					<td style="text-align: right">61.1 ± 1.0</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>Books3在创意写作上明显优于NoBooks，在一般指令遵循和非创意写作上则略低。用小说替换一部分网页，带来了更好的叙事表达，也损失了部分其他任务上的表现。</p>
+<p>Books3相对公版小说的优势覆盖了更多任务。结合两组语料的年代和文体差异，可以理解为这套当代小说语料更贴近当前评价任务使用的语言分布。</p>
+<h4 id="公版语料的差异来自哪些方面">公版语料的差异来自哪些方面
+</h4><p>作者检查了数字化噪声与时间分布差异。人工抽查的100个公版片段中，16%包含页码插入句中等排版残留；出版年代的跨度也使古语和现代用户请求之间存在距离。</p>
+<p>原文Table 2中，Books3模型对WildBench指令的困惑度为180.1，公版小说模型为258.8。较低的困惑度说明前者更容易预测这些现代指令文本，与下游表现的差异相呼应。</p>
+<p>这里值得继续研究的是，清理排版、调整题材比例或对公版文本做现代语言改写之后，性能差距会缩小多少。这样的实验可以进一步区分年代、内容和处理质量各自的作用。</p>
+<h4 id="合成小说保留了写作收益">合成小说保留了写作收益
+</h4><p>原文Table 3比较Synthetic与Books3：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>指标</th>
+					<th style="text-align: right">Synthetic对Books3的胜率（%）</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>EQ-Bench创意写作</td>
+					<td style="text-align: right">79.7 ± 6.8</td>
+			</tr>
+			<tr>
+					<td>AlpacaEval</td>
+					<td style="text-align: right">53.0 ± 2.6</td>
+			</tr>
+			<tr>
+					<td>WildBench</td>
+					<td style="text-align: right">56.5 ± 1.4</td>
+			</tr>
+			<tr>
+					<td>MT-Bench</td>
+					<td style="text-align: right">54.1 ± 0.6</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>合成小说在自动创意写作评测中超过Books3，在三项指令评测中也获得略高于50%的胜率。这说明基于原作生成的新章节仍然包含有用的训练信息，能够保留小说带来的写作收益。</p>
+<h4 id="能力收益与来源追踪可以分离">能力收益与来源追踪可以分离
+</h4><p>数据提取实验测试模型能否根据前缀续写出原文。正文第4.2节从Books3训练集抽取100,000条100-token片段，用前50个token作为前缀，每例生成5个50-token续写，再取与原后缀BLEU最高的一次。</p>
+<p>正文Figure 3(b)显示，随着匹配阈值提高，两组模型恢复原文的比例都会下降，但Books3模型在各阈值下均高于Synthetic。结合前面的写作结果，合成训练保留了写作收益，同时降低了模型复现原作措辞的程度。</p>
+<p>合成语料的生成输入仍来自原始小说。因而，检测信号减弱之后，记录“哪些作品参与了合成、经过怎样的转换”变得更加重要，单靠最终模型的逐字复现情况难以还原完整来源关系。</p>
+<hr>
+<h3 id="阅读思考">阅读思考
+</h3><p><strong>数据好不好，取决于希望模型学会什么。</strong> 在固定预算下，Books3提升创意写作，却在若干指令任务上低于NoBooks。讨论“高质量数据”时，需要说明目标能力，也需要说明这些数据替换了哪些训练内容。</p>
+<p><strong>同样是小说，训练效果也可能相差很大。</strong> 公版小说、当代小说和基于原作生成的合成小说，在语言风格、叙事形式和生成过程上都有差别。固定token预算后，这些差别仍会体现在模型表现中。进一步控制题材、年代和长程结构，可以更清楚地判断哪些内容难以替代。</p>
+<p><strong>学到写作规律，不一定会留下容易提取的原文。</strong> 合成章节仍能帮助模型学习叙事，但从模型续写中更难还原原作措辞。因此，要理解作品对模型的影响，还需要追踪它如何被转换成训练数据。</p>
+<p>本研究采用1B参数、185B token和4096上下文。扩大上下文之后，整本小说中的跨章节关系能否带来额外收益，是与当前结论直接相连的后续问题。</p>
+<hr>
+<h2 id="trajectory-matching-discrete-flow-matching-with-structured-actions">Trajectory Matching: Discrete Flow Matching with Structured Actions
+</h2><h3 id="研究动机-1">研究动机
+</h3><p>离散对象通常具有内部结构。生成一个分子时，可以添加一个原子并把它接到已有原子上，也可以一次连接整个环片段；生成一棵树时，可以向已有节点添加一个子节点。</p>
+<p>这些操作同时修改多个分量，有时还会改变对象大小。动作也存在顺序依赖：一个节点出现之后，才能继续为它添加子节点。</p>
+<p>常见的因子化离散流匹配把对象表示成固定数量的分量，分别改变各个分量的状态。要让模型学会上述结构化动作，一个困难是如何构造训练目标：即使知道起点和终点，中间仍有多种合法走法，很难直接算出每个动作在各个时刻应该以多快的速率发生。</p>
+<p>文章的核心思路是：<strong>训练时先选一条连接起点与终点的合法轨迹，确定动作顺序，再为动作安排随机执行时间。</strong> 这样就容易算出各时刻的状态概率和动作速率。模型从许多这样的轨迹中学习，生成时只需根据当前状态与时间决定下一步。</p>
+<p>本文目标：保留流匹配无需模拟模型路径的训练方式，同时支持可变大小、联合修改多个分量、具有先后依赖的动作空间。</p>
+<hr>
+<h3 id="背景介绍-1">背景介绍
+</h3><h4 id="连续时间离散生成">连续时间离散生成
+</h4><p>离散流匹配可以用连续时间马尔可夫链，即CTMC，描述。对象状态是离散的，时间 \(t\in[0,1]\) 连续变化。</p>
+<p>设当前状态为 \(s\)，动作 \(a\) 将其变为 \(T(s,a)\)。模型预测动作的跃迁速率 \(u_t^\theta(s,a)\)。在足够短的时间 \(\Delta t\) 内：</p>
+\[
+\Pr\big(a\text{发生于}[t,t+\Delta t]\mid S_t=s\big)
+=u_t^\theta(s,a)\Delta t+o(\Delta t)
+\]<p>速率表示单位时间内发生动作的强度，和归一化的动作选择概率不同。所有可用动作的速率共同决定状态何时改变、如何改变。</p>
+<h4 id="为什么只给端点还不够">为什么只给端点还不够
+</h4><p>对于独立分量的替换，可以为每个分量单独安排变化时间。但“添加原子并成键”包含多个相关操作，“先添加父节点再添加孩子”又要求遵守依赖关系。</p>
+<p>起点和终点说明最终要完成什么，却没有确定通过哪些合法中间状态完成。Trajectory Matching在训练时采样一条完整路线，将动作依赖显式写进路线中。</p>
+<hr>
+<h3 id="方法">方法
+</h3><p><img alt="Trajectory Matching的训练流程：采样合法轨迹和中间状态，再学习结构化动作的发生速率，原论文Figure 1" class="gallery-image" data-flex-basis="1027px" data-flex-grow="427" height="465" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/image/index/trajectory-matching-training.png" srcset="/post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/image/index/trajectory-matching-training_hu_458ea4bb911aac48.png 800w, /post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/image/index/trajectory-matching-training_hu_cd2fbb772167f042.png 1600w, /post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/image/index/trajectory-matching-training.png 1990w" width="1990"></p>
+<p>图左的不同路线连接同一对起点和终点。选定一条路线后，图右从中采样训练状态，计算下一动作的目标速率，再用它监督模型；也可以先对多条相容路线求平均，得到图中的Rao–Blackwell速率。</p>
+<h4 id="1-用合法轨迹描述生成过程">1. 用合法轨迹描述生成过程
+</h4><p>一条长度为 \(n\) 的轨迹写为：</p>
+\[
+\tau:
+s_0=s_I\xrightarrow{a_1}s_1
+\xrightarrow{a_2}\cdots
+\xrightarrow{a_n}s_n=s_F
+\]<p>其中 \(s_I\) 是起点，\(s_F\) 是训练数据中的目标对象。轨迹采样器 \(q(\tau\mid s_I,s_F)\) 负责选择动作及其合法顺序。</p>
+<p>例如，目标是一棵树，可以从根节点开始，逐步添加其子节点。每一步都遵守树的生长规则，整条路径自然保持连通且无环。</p>
+<h4 id="2-随机安排动作发生时间">2. 随机安排动作发生时间
+</h4><p>在线性时间调度下，采样 \(n\) 个独立的均匀随机时间并排序，再依次分配给动作。到时刻 \(t\) 已完成的动作数量满足：</p>
+\[
+K_t\sim\operatorname{Binomial}(n,t),
+\qquad S_t=s_{K_t}
+\]<p>因此，轨迹上第 \(i\) 个状态的概率为：</p>
+\[
+\Pr(K_t=i\mid\tau)
+=\binom ni t^i(1-t)^{n-i}
+\]<p>训练时先抽取时间，再抽取已完成的动作数量，就能直接取出对应的中间状态。这个过程无需运行模型从起点走到时刻 \(t\)。</p>
+<h4 id="3-写出轨迹条件下的目标速率">3. 写出轨迹条件下的目标速率
+</h4><p>若已经执行 \(i\) 个动作，剩余 \(n-i\) 个动作必须在剩余时间 \(1-t\) 内完成。原文式（3）的条件速率为：</p>
+\[
+u_t(s_i,a\mid\tau)
+=\mathbf 1[a=a_{i+1}]\frac{n-i}{1-t},
+\qquad i<n
+\]<p>到达终点后，所有动作的条件速率均为零。</p>
+<p>在给定轨迹上，只有下一动作具有非零速率。越接近结束时间，剩余动作的执行速率越高；同一时刻剩余动作越多，速率也越高。</p>
+<p>例如，一条轨迹共有5个动作，在 \(t=0.5\) 时已经执行2个动作，则下一动作的目标速率为 \(3/0.5=6\)。它表示单位时间的强度，实际短时间内的动作概率还需要乘以步长。</p>
+<h4 id="4-从轨迹条件速率学习边缘速率">4. 从轨迹条件速率学习边缘速率
+</h4><p>模型训练时只接收当前状态和时间，预测 \(u_t^\theta(s,a)\)。直接速率匹配目标写为：</p>
+\[
+\mathcal L(\theta)
+=\mathbb E_{(s_I,s_F),\tau,t,S_t}
+D\!\left(
+u_t(S_t,\cdot\mid\tau),
+u_t^\theta(S_t,\cdot)
+\right)
+\]<p>其中 \(D\) 为Bregman散度。平方误差是便于理解的一个例子。</p>
+<p>同一中间状态可能来自不同轨迹，这些轨迹的下一动作也可能不同。将训练样本的条件速率平均后，得到目标边缘速率：</p>
+\[
+u_t(s,a)
+=\mathbb E\left[
+u_t(s,a\mid\tau)\mid S_t=s
+\right]
+\]<p>这个期望对所有可能在时刻 \(t\) 到达状态 \(s\) 的轨迹求平均，权重由它们的后验概率决定。模型学会平均后的动作速率，生成时便可以根据当前状态选择后续动作，无需知道目标终点和训练轨迹。</p>
+<h4 id="5-对多条可能路线进行平均">5. 对多条可能路线进行平均
+</h4><p>单条轨迹只给一个下一动作提供监督。Rao–Blackwellization通过对相容轨迹求条件期望，让多个合法后续动作同时获得训练信号。</p>
+<p>两个例子比较直观：</p>
+<ul>
+<li>如果剩余动作彼此独立，且其顺序均匀随机，每个动作的目标速率都是 \(1/(1-t)\)。当动作进一步限制为固定大小状态上的单分量修改时，便恢复因子化离散流匹配。</li>
+<li>如果动作依赖构成森林，当前可执行动作的速率与其剩余子树大小成正比。一个动作会开启越多后续操作，就需要更早执行。</li>
+</ul>
+<p>对直接Bregman目标，这种条件平均保持期望梯度并降低梯度估计方差。复杂依赖结构下，条件平均的计算仍取决于轨迹分布和动作关系，论文针对不同动作空间分别构造实现。</p>
+<p>原文实验还采用了分解损失，分别预测目标速率是否为正，以及正速率的幅值。下方算法展示直接匹配速率的基本形式，便于看清轨迹如何提供监督。</p>
+<hr>
+<h3 id="简单算法展示">简单算法展示
+</h3><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">算法：Trajectory Matching训练（线性时间调度、直接速率匹配）
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">输入：目标数据分布、起点分布、合法轨迹采样器q、速率模型uθ
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">重复执行：
+</span></span><span class="line"><span class="cl">    1. 采样起点sI和目标对象sF
+</span></span><span class="line"><span class="cl">    2. 从q中采样合法轨迹τ = (s0, a1, s1, ..., an, sn)
+</span></span><span class="line"><span class="cl">    3. 采样t ∈ [0, 1)，以及K ~ Binomial(n, t)
+</span></span><span class="line"><span class="cl">    4. 取中间状态s = sK，将所有动作目标速率r(a)初始化为0
+</span></span><span class="line"><span class="cl">    5. 如果K &lt; n，令r(aK+1) = (n-K)/(1-t)
+</span></span><span class="line"><span class="cl">    6. 计算D(r, uθ(s,t))并更新参数θ
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">输出：只依赖当前状态s与时间t的动作速率模型
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>生成时从起点分布采样状态，沿时间网格反复预测动作速率，并以Euler近似执行动作。原文允许在一个步长内执行多个兼容动作；发生冲突的编辑需要按动作规则处理。训练所用的合法轨迹提供监督，推理路径由学到的速率逐步产生。</p>
+<hr>
+<h3 id="实验-1">实验
+</h3><p><strong>主实验数据集：</strong> 正文主要使用Tree、ZINC和MOSES。Tree中的样本是树结构，用来检查模型能否生成连通、无环的图，并重现参考数据的图统计分布。ZINC和MOSES是分子生成基准，每个样本表示为原子节点与化学键构成的图，用于比较生成结果的有效性、多样性和分布相似性。后面的子结构扩展与连接实验复用在ZINC上训练的模型，检查它能否从给定的局部结构继续生成。</p>
+<h4 id="不同动作空间对应不同生成方式">不同动作空间对应不同生成方式
+</h4><p>论文用同一套训练框架实现了几种不同的动作：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>实例</th>
+					<th>动作含义</th>
+					<th>带来的结构特点</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>BondEdit</td>
+					<td>在固定节点集合上编辑键</td>
+					<td>接近固定大小的分量编辑</td>
+			</tr>
+			<tr>
+					<td>MolEdit</td>
+					<td>编辑原子及键，支持增删</td>
+					<td>可以改变图的大小</td>
+			</tr>
+			<tr>
+					<td>AtomGrow</td>
+					<td>添加原子并连接，或添加已有原子间的键</td>
+					<td>通过生长表达结构依赖</td>
+			</tr>
+			<tr>
+					<td>FragGrow</td>
+					<td>将分子片段接入已有结构</td>
+					<td>一次加入多个相关原子和键</td>
+			</tr>
+			<tr>
+					<td>GrowHierarchy</td>
+					<td>向已有节点添加子节点</td>
+					<td>保持树结构</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>动作定义决定模型能够生成什么，以及哪些性质由构造过程保证。GrowHierarchy的树有效性来自添加子节点的规则；样本是否唯一、是否新颖、整体分布是否接近数据，还需要实验评价。</p>
+<h4 id="结构有效性与分布匹配">结构有效性与分布匹配
+</h4><p>原文Table 1–2的代表性结果如下。FCD衡量生成分子与参考分子在ChemNet特征分布上的距离，越低越好；Tree中的Ratio汇总图统计分布差异，越低越好。</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>数据集与指标</th>
+					<th style="text-align: right">DeFoG</th>
+					<th style="text-align: right">Trajectory Matching实例</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Tree：有效、唯一且新颖的比例（%）↑</td>
+					<td style="text-align: right">96.5 ± 2.6</td>
+					<td style="text-align: right">GrowHierarchy：<strong>100.0 ± 0.0</strong></td>
+			</tr>
+			<tr>
+					<td>Tree：分布统计Ratio ↓</td>
+					<td style="text-align: right"><strong>1.6 ± 0.4</strong></td>
+					<td style="text-align: right">GrowHierarchy：2.5 ± 0.6</td>
+			</tr>
+			<tr>
+					<td>ZINC：FCD ↓</td>
+					<td style="text-align: right">1.43 ± 0.02</td>
+					<td style="text-align: right">FragGrow：<strong>1.22 ± 0.03</strong></td>
+			</tr>
+			<tr>
+					<td>MOSES：有效性（%）↑</td>
+					<td style="text-align: right">92.8</td>
+					<td style="text-align: right">FragGrow：<strong>99.2</strong></td>
+			</tr>
+			<tr>
+					<td>MOSES：FCD ↓</td>
+					<td style="text-align: right">1.95</td>
+					<td style="text-align: right">FragGrow：<strong>1.21</strong></td>
+			</tr>
+			<tr>
+					<td>MOSES：新颖性（%）↑</td>
+					<td style="text-align: right"><strong>92.1</strong></td>
+					<td style="text-align: right">FragGrow：90.7</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>结构化动作提高了有效性，但各项指标并没有一起提高。GrowHierarchy保持了树结构，DeFoG的图统计Ratio却更低；FragGrow在MOSES上的有效性和FCD更好，新颖性则略低。</p>
+<h4 id="较少采样步数时的优势">较少采样步数时的优势
+</h4><p>正文Figure 3中，只有10个Euler步时，GrowHierarchy仍保持100%的树有效性，DeFoG约为8%。因为每次生长都会维护树结构，减少时间步不会破坏这一构造规则。</p>
+<h4 id="从已有子结构继续生成">从已有子结构继续生成
+</h4><p>生成起点也可以是给定子结构。原文Table 3中，AtomGrow在子结构扩展任务上的有效且连通比例为94.6%，BondEdit为33.8%；连接两个子结构时，两者分别为78.8%和57.0%。</p>
+<p>这两项任务复用同一个冻结的AtomGrow模型。已有子结构决定初始状态，模型继续采样后续动作，使“从头生成”与“补全已有结构”能够使用同一种生成机制。</p>
+<hr>
+<h3 id="阅读思考-1">阅读思考
+</h3><p><strong>动作粒度决定了模型需要学习哪些关系。</strong> 单独预测多个原子和键时，模型要同时学会它们的联合合法性；把稳定片段作为动作后，一部分关系已经由动作定义给出，学习重点转向片段选择与连接方式。</p>
+<p><strong>先选一条合法路径，训练目标就容易写出来。</strong> 在复杂状态空间中，直接计算端点之间的条件速率很困难。给定一条轨迹后，只需为已经排好顺序的动作安排执行时间，再对不同轨迹求条件平均，就能学习整体的生成规则。这个思路也适用于其他具有明确编辑规则的离散对象。</p>
+<p><strong>动作越大，越需要检查它能覆盖哪些对象。</strong> FragGrow从训练集建立环片段词表。一次加入整个片段可以减少局部编辑，但词表中有哪些片段，也会影响模型能构造哪些结构。</p>
+<p>减少采样步数是否节省时间，还取决于每一步的计算成本。实际使用时，更合适的比较是达到指定质量需要多少总时间。</p>
+<hr>
+<h2 id="what-defines-a-high-quality-generated-material-stress-testing-generative-models-on-amorphous-matter">What Defines a High-Quality Generated Material? Stress-Testing Generative Models on Amorphous Matter
+</h2><h3 id="研究动机-2">研究动机
+</h3><p>评价生成模型时，我们通常会检查样本与参考数据是否相似、是否重复训练样本，以及是否满足基本约束。但<strong>这些指标得分高，是否就意味着生成结果能够用于实际任务？</strong></p>
+<p>这篇文章选择非晶材料作为测试场景。理解任务只需要知道，非晶材料中的原子没有规则的长程排列，同一条件下存在大量不同而合理的结构。模型需要学会生成这样的结构分布，并使样本具有接近参考数据的实际性质。</p>
+<p>这一场景容易暴露生成评测中的差距：整体几何统计看起来接近，少量局部错误却可能明显改变样本性质；筛选后的成功样本质量较高，模型实际生成成功的概率却可能很低。</p>
+<p>本文提出 <strong>AmorphBench</strong>，通过五类材料、14种条件、六类共21项指标，测试八类生成与结构拟合方法。从AI视角看，这套基准把几种常见问题分开检查：样本的统计特征相似，实际性质却有偏差；生成结果缺少变化；或者必须筛选大量候选，才能得到少数成功样本。</p>
+<hr>
+<h3 id="背景介绍-2">背景介绍
+</h3><h4 id="将任务理解为带约束的三维结构生成">将任务理解为带约束的三维结构生成
+</h4><p>一个样本可以理解为带有类别标签的三维点集：点的位置对应原子坐标，标签对应原子类型。生成结果需要满足指定类型、密度等条件，并保留点之间合理的空间关系。</p>
+<p>从生成学习的角度，可以将任务概括为：</p>
+\[
+p_\theta(X\mid c)\approx p_{\mathrm{ref}}(X\mid c)
+\]<p>其中 \(X\) 表示一个完整结构，\(c\) 表示指定的材料体系、密度或组成条件，\(p_{\mathrm{ref}}\) 是模拟数据对应的参考分布。各方法通过分别训练模型、设置条件输入或采样时施加引导来满足这些条件。</p>
+<p>同一个条件下存在多个合理答案，因此评价需要比较生成分布与参考分布。逐点拟合某个唯一标准样本，会把本来合理的结构差异也当成错误。</p>
+<h4 id="特征相似为什么可能遗漏关键错误">特征相似为什么可能遗漏关键错误
+</h4><p>常见做法是先把样本映射为某种特征，再比较特征分布。例如，统计三维点之间的距离，可以得到一条距离分布曲线。但不同点集可能具有相近的距离统计，其邻接关系和局部组合方式仍然不同。</p>
+<p>这种压缩会丢失信息。少数异常点也可能被整体平均掩盖，而实际任务的性质恰好对这些异常敏感。文章据此将结构统计与实际性质分开测量，检验评价用到的特征是否覆盖了应用关心的变化。</p>
+<hr>
+<h3 id="方法分别检查样本质量分布覆盖和生成成本">方法：分别检查样本质量、分布覆盖和生成成本
+</h3><p><img alt="AmorphBench的六类评价指标与基准流程，原论文Figure 1" class="gallery-image" data-flex-basis="424px" data-flex-grow="176" height="900" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/image/index/amorphbench-evaluation-framework.png" srcset="/post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/image/index/amorphbench-evaluation-framework_hu_e2f7a4cc681b225.png 800w, /post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/image/index/amorphbench-evaluation-framework.png 1590w" width="1590"></p>
+<p>图右给出“确定条件、生成结构、与模拟参考比较”的流程。图左从局部几何、连接关系、可观测信号、受力响应、能量状态和分布覆盖六个方面检查输出。对于AI生成模型，关键在于这些检查能发现不同的错误。</p>
+<h4 id="1-在小数据条件下比较生成能力">1. 在小数据条件下比较生成能力
+</h4><p>主基准每种条件提供50个独立模拟得到的结构，按35/5/10划分训练、验证和测试集。每个结构包含216–500个原子。参考数据由分子动力学模拟产生，下文简称MD参考。</p>
+<p>这是一个完整样本较少、单个样本内部结构较丰富的学习问题。模型可以从多个局部邻域中学习规律，但这些邻域共享同一个完整结构，数据划分仍需要在结构层面进行。</p>
+<p>作者比较传统结构拟合与构造方法，以及GLASS、DM²、AMDEN、CDVAE和MatterGen等学习方法。GLASS等扩散模型通过逐步去噪生成原子位置，部分方法在采样时加入目标统计量的梯度引导，以后缀“c”表示；“u”表示无此统计量引导。</p>
+<p>GLASS-c在部分材料上还加入能量相关的梯度引导。因此，GLASS-c与GLASS-u的结果也反映了采样时额外引导的作用。</p>
+<h4 id="2-同时检查局部特征任务性质与分布覆盖">2. 同时检查局部特征、任务性质与分布覆盖
+</h4><p>六类指标可以按AI生成任务中的作用来理解：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>原文指标族</th>
+					<th>直观含义</th>
+					<th>从生成学习角度检查什么</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>局部结构</td>
+					<td>邻近点的距离、角度和邻居数量</td>
+					<td>是否学会局部几何规律，是否存在离群点</td>
+			</tr>
+			<tr>
+					<td>拓扑</td>
+					<td>局部单元怎样连接和堆积</td>
+					<td>局部统计相近时，组合关系是否仍有错误</td>
+			</tr>
+			<tr>
+					<td>可观测信号</td>
+					<td>由结构计算得到的测量曲线</td>
+					<td>是否重现应用中能够观测到的特征</td>
+			</tr>
+			<tr>
+					<td>能量与力</td>
+					<td>原始样本的物理状态</td>
+					<td>生成结果是否存在统计特征未暴露的异常</td>
+			</tr>
+			<tr>
+					<td>力学性质</td>
+					<td>样本受力后的响应及稳定前所需调整</td>
+					<td>是否满足实际用途，后处理需要改动多少</td>
+			</tr>
+			<tr>
+					<td>分布覆盖</td>
+					<td>局部环境的重叠程度与信息熵</td>
+					<td>是否出现模式坍缩，是否偏离参考分布</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>一个样本合理，还不能说明模型学会了整个分布。如果每次都生成接近平均结构的结果，单样本指标可能很好，但参考数据中许多合理的变化仍没有被生成出来。</p>
+<p>分布覆盖使用QUESTS比较局部环境的重叠与熵差。参考样本之间也存在差异，因此合理目标是重现这种变化范围。生成结果过于集中会损失覆盖，大量偏离参考环境又可能对应无效变化。</p>
+<p>评价还保留了后处理信息。能量和力直接在原始生成样本上计算；部分力学性质在结构优化后计算，同时记录优化前后需要移动多少。这个位移称为弛豫距离，可以反映后处理对原始输出的改动幅度。</p>
+<h4 id="3-用参考数据的自然波动解释误差">3. 用参考数据的自然波动解释误差
+</h4><p>生成样本与参考样本存在差异，参考样本彼此之间也有差异。为了判断模型带来的偏差有多大，作者先对MD测试集做留一比较，估计每项指标的自然波动，再将生成误差归一化：</p>
+\[
+R_j
+=\frac{\text{生成样本在指标 }j\text{ 上相对参考数据的偏差}}
+{\text{独立参考样本在同一指标上的留一平均偏差}}
+\]<p>数值约为1，表示该项误差与参考数据自身的变化处于相近尺度；数值为3.7，表示误差约为这一尺度的3.7倍。这使不同量纲的指标都有了可解释的参照。</p>
+<p>低于1表示模型在该项指标上更接近参考统计量。判断是否同时保留了样本多样性，还需要结合分布覆盖指标；过于集中的生成分布也可能得到较低的单项偏差。</p>
+<h4 id="4-将生成成功率与成功后的质量分开报告">4. 将生成成功率与成功后的质量分开报告
+</h4><p>基准先检查错误原子类型、原子过度接近等基本有效性问题，再通过完整指标评价样本性质。主评价对每种方法、每个条件按固定文件顺序取前十个结构，保留其中可能不合理的样本，并另外记录生成次数与有效率。</p>
+<p>这对应AI系统中常见的“生成候选、筛选、失败后重采样”过程。只评价通过筛选的样本，测到的是成功时的质量；要计算使用成本，还需要知道此前产生了多少失败候选。</p>
+<p>因此，评价需要同时保留原始输出、筛选通过率和后处理改动，才能看清高质量结果是怎样得到的。</p>
+<hr>
+<h3 id="实验-2">实验
+</h3><p><strong>主实验数据集：</strong> 作者构建的AmorphBench包含非晶碳、非晶硅、非晶二氧化硅，以及CuZr和Zr–Ni–Al两类金属玻璃，覆盖14种密度或组成条件。参考样本由分子动力学模拟得到，每种条件有50个结构。从AI视角看，每个样本是一组带类型标签的三维点，同一条件下存在多个合理答案；模型需要学习这些结构的分布，评测则检查生成样本是否重现了参考数据的结构变化与实际性质。</p>
+<h4 id="统计特征接近任务性质仍存在明显偏差">统计特征接近，任务性质仍存在明显偏差
+</h4><p>原文Table 1中，GLASS-c在非晶硅测试条件下得到以下结果。为便于理解，表中给出各项指标的直观含义；数值均为相对参考波动尺度的误差，误差项为样本中位数的bootstrap标准误：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>指标</th>
+					<th style="text-align: right">GLASS-c的归一化误差</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>原子对距离分布</td>
+					<td style="text-align: right">0.5 ± 0.1</td>
+			</tr>
+			<tr>
+					<td>局部角度分布</td>
+					<td style="text-align: right">0.8 ± 0.2</td>
+			</tr>
+			<tr>
+					<td>邻居数量分布</td>
+					<td style="text-align: right">0.8 ± 0.1</td>
+			</tr>
+			<tr>
+					<td>每原子能量</td>
+					<td style="text-align: right">3.7 ± 0.4</td>
+			</tr>
+			<tr>
+					<td>受压响应（体积模量）</td>
+					<td style="text-align: right">3.5 ± 0.6</td>
+			</tr>
+			<tr>
+					<td>剪切响应（剪切模量）</td>
+					<td style="text-align: right">3.6 ± 0.9</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>前三项表明模型已经较好地重现局部统计特征，后三项却仍有3倍以上参考波动尺度的误差。距离、角度和邻居数量相似，生成样本的能量与受力响应却依然偏离参考数据。</p>
+<p>这正是使用代理指标时容易遇到的问题：匹配选定的统计量，不等于学会了决定样本性质的全部关系。加入受力响应等用途相关的测试，才能发现这些统计量没有反映出来的差异。</p>
+<h4 id="通过基本检查与获得可用样本是两个阶段">通过基本检查与获得可用样本是两个阶段
+</h4><p>原文Table 4中，CDVAE生成的280个结构里有205个通过基本检查，有效率约73%。DM²-u在一个较困难的测试条件下，采样120次才得到10个有效结构。</p>
+<p>如果只展示这10个成功结果，读者会遗漏其余110次采样的开销。对于需要筛选候选的生成系统，这种差距会直接影响获得足够可用样本所需的时间。</p>
+<p>RMC则说明，通过基本检查也不等于样本已经可用。它通过了全部基本有效性检查，能量等指标却仍有较大误差。基础检查只能排除明显错误，后续还要测量与实际用途有关的性质。</p>
+<h4 id="扩大数据规模后模型仍能继续改善">扩大数据规模后，模型仍能继续改善
+</h4><p>原文Section 3.5使用另外一个覆盖117种组成条件的数据集，对GLASS进行数据规模实验。每个结构约含3000个原子，训练结构数由30增加到1000，训练轮数固定为384个epoch。</p>
+<p>验证损失从约1.36降至0.81，拟合幂律指数约为−0.144。这表明更丰富的数据与相应训练可以继续改善模型对这些结构的学习。</p>
+<p>固定epoch意味着数据增加的同时，优化步骤也增加了。这条曲线反映数据与训练量共同扩大的效果；进一步固定计算预算，可以区分两者的贡献。验证损失与最终生成质量之间的联系，则可以通过前述多维评价继续测量。</p>
+<hr>
+<h3 id="阅读思考-2">阅读思考
+</h3><p><strong>特征分布相似只是生成质量的一个侧面。</strong> 选择一种特征，就同时选择了保留哪些信息、忽略哪些信息。评价体系需要加入与目标用途直接相关的测试，检验被忽略的差异是否影响使用。</p>
+<p><strong>样本质量与分布覆盖需要分别测量。</strong> 一批局部合理的结果，可能集中在少数模式上；高度多样的结果，也可能大量落在参考分布之外。把单样本质量、覆盖范围和异常比例放在一起，才能解释模型学到了怎样的分布。</p>
+<p><strong>筛选与后处理属于生成系统的一部分。</strong> 成功率、重采样次数和后处理改动，决定了获得高质量结果的实际成本。比较模型时，原始输出与最终保留结果之间的过程同样值得记录。</p>
+<p>这套评测思路也适用于其他AI生成任务：先确定样本要拿来做什么，再检查常用指标是否遗漏了影响使用的错误。参考数据本身有多大差异，也能帮助我们判断模型的偏差是否已经足够小。</p>
+<hr>
+<h2 id="evidence-is-all-you-needbut-not-forever-open-world-continual-image-forensics">Evidence Is All You Need—But Not Forever: Open-World Continual Image Forensics
+</h2><h3 id="研究动机-3">研究动机
+</h3><p>AI生成图像检测需要区分真实图像与生成或篡改图像。模型通常从训练数据中学习某些视觉差异，例如纹理、频率或局部统计特征，再根据这些差异给出真假分数。</p>
+<p>实际输入会同时受到两类变化影响：新的生成器改变图像的生成方式，压缩、缩放、截图和多次上传又改变图像的传播方式。某种痕迹仍然可以被检测出来，但它与真假标签之间的关系可能已经变化。</p>
+<p>这使持续学习面临一个具体问题：<strong>过去有用的判别规则应当保留多久，历史中又有哪些信息能够帮助未来学习？</strong> 只保存旧分类器，会丢失未进入旧决策的信息；始终使用旧规则，又可能让已经失效的线索继续影响当前判断。</p>
+<p>本文提出 <strong>Continual Updating of Evidence，CUE</strong>。它固定视觉编码器和初始检测器，通过历史统计与少量当前标签更新判别规则，并为特定判别贡献设置可恢复的启用状态。</p>
+<hr>
+<h3 id="背景介绍-3">背景介绍
+</h3><h4 id="开放世界中的变化发生在哪里">开放世界中的变化发生在哪里
+</h4><p><img alt="从未知生成器、传播变化到开放世界持续适应，原论文Figure 1" class="gallery-image" data-flex-basis="1026px" data-flex-grow="427" height="435" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/image/index/cue-open-world-forensics.png" srcset="/post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/image/index/cue-open-world-forensics_hu_54018861eeeb4869.png 800w, /post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/image/index/cue-open-world-forensics_hu_48c1c8e1e8cb79aa.png 1600w, /post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/image/index/cue-open-world-forensics.png 1860w" width="1860"></p>
+<p>图中四个面板从左到右逐步展开问题。第一幅讨论能否检测未见过的生成器；第二幅加入JPEG压缩等处理，原先有效的真假线索可能随之改变；第三幅让来源、处理方式及其组合都持续变化；第四幅给出本文的思路：保留共享表示，利用新标签更新判断，同时停用已经失效的贡献。图中的Gen.表示生成来源，Prop.表示处理与传播条件，T表示时间。</p>
+<p>这里的任务始终是真假二分类。开放世界体现在来源和处理条件持续变化，可以分成四种情况：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>图像来源</th>
+					<th>处理与传播方式</th>
+					<th>检测器面对的变化</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>已见</td>
+					<td>已见</td>
+					<td>原有条件下的检测</td>
+			</tr>
+			<tr>
+					<td>未见</td>
+					<td>已见</td>
+					<td>新生成器或新图像来源</td>
+			</tr>
+			<tr>
+					<td>已见</td>
+					<td>未见</td>
+					<td>新压缩、截图或传播链</td>
+			</tr>
+			<tr>
+					<td>未见</td>
+					<td>未见</td>
+					<td>来源与传播同时变化</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>对新生成器有效的检测方法，经过另一种压缩之后可能失去区分能力。因此，来源变化与处理变化需要联合评价。</p>
+<p>在持续设置中，模型先预测查询图像，再收到独立审核批次中的已验证真假标签。审核批次提供少量真实与伪造样本，模型据此更新；生成器身份、处理链身份和环境变化提示均不作为输入。</p>
+<h4 id="第三节的例子旧分类器遗漏了什么">第三节的例子：旧分类器遗漏了什么
+</h4><p>一个分类器把高维特征压缩为真假分数，可能同时省略未来任务需要的信息。第三节用一个高斯分布的例子说明：<strong>保存过去怎样分类，与保存过去观察到了什么，会带来不同的学习能力。</strong></p>
+<p>设特征空间中有两个未知的正交单位方向 \(u_*,v_*\)，分别对应原文的 \(u,w\)。真假标签为 \(y\in\{-1,+1\}\)，两个历史环境由 \(j\in\{-1,+1\}\) 表示。每个环境中的真假类别先验均为 \(1/2\)，类别均值为：</p>
+\[
+\mathbb E[X\mid y,j]=y(u_*+jv_*).
+\]<p>沿 \(u_*\) 的真假差异在两个环境中一致，沿 \(v_*\) 的差异则随环境反转。不过，最优分类方向还取决于噪声怎样分布。作者构造了一种相关噪声，使历史最优后验满足：</p>
+\[
+\log\frac{P(y=1\mid x,j)}{P(y=-1\mid x,j)}
+=2jv_*^\top x.
+\]<p>为什么均值中明明有 \(u_*\)，最优分类却只看 \(v_*\)？只看这两个方向上的坐标就容易理解。令 \(a=v_*^\top X\)、\(b=u_*^\top X\)，历史数据可以写成：</p>
+\[
+a=jy+\varepsilon_1,\qquad b=ja+\varepsilon_2,
+\qquad \varepsilon_1,\varepsilon_2\overset{\mathrm{iid}}\sim\mathcal N(0,1).
+\]<p>知道 \(a\) 以后，\(b\) 就只是 \(ja\) 再加一份噪声，不再提供额外的标签信息。因此，历史最优分类只需使用 \(a\)，保存这两个旧分类规则也就无法恢复方向 \(u_*\)。</p>
+<p>新环境的分布却变成了 \(X\mid y\sim\mathcal N(yu_*,I_d)\)，真假差异只沿 \(u_*\) 展开。此时，旧分类规则省略的信息就有用了。如果仍能利用历史观测，将两个环境、两个类别的样本均衡收集，对特征乘以标签后求平均，就有：</p>
+\[
+\hat u_T=\frac1T\sum_{i=1}^{T}y_iX_i,
+\qquad
+\mathbb E\|\hat u_T-u_*\|^2=\frac{d+1}{T}.
+\]<p>两个环境中的 \(+v_*\) 与 \(-v_*\) 相互抵消，留下对 \(u_*\) 的估计。作者保留原始特征，并加入沿估计方向的投影，使后续岭回归更容易使用这个方向。</p>
+<p>原文Proposition 1给出一个具体比较：在 \(d=1024\) 时，用16,384个历史观测估计方向、另用4,096个估计尺度，再提供一真一假两个当前标签，就能保证期望总体AUROC达到0.75。只保存最优历史规则的学习器，即使可以使用当前样本的全部特征重新训练，也至少需要202个类别平衡的当前标签，才能对所有未知方向保证同一目标；两者均不使用额外的当前无标签数据。</p>
+<p>这组数字来自上述高斯构造，说明历史信息的保存方式会影响新任务的标注需求。实际CUE沿用的是这一设计思路：历史数据帮助估计特征怎样变化，当前标签决定现在怎样区分真假。下面的方法通过历史类内协方差完成这种复用。</p>
+<hr>
+<h3 id="方法-1">方法
+</h3><p><img alt="CUE整体流程：固定编码与预处理，更新统计修正，并控制固定贡献的启用状态，原论文Figure 2" class="gallery-image" data-flex-basis="1070px" data-flex-grow="446" height="445" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/image/index/cue-method-overview.png" srcset="/post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/image/index/cue-method-overview_hu_7c4e8ee311dd3370.png 800w, /post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/image/index/cue-method-overview_hu_5e891e77f4429a1.png 1600w, /post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB19%E5%B0%8F%E8%AF%B4%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BD%A8%E8%BF%B9%E5%8C%B9%E9%85%8D%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90%E4%B8%8E%E6%8C%81%E7%BB%AD%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/image/index/cue-method-overview.png 1985w" width="1985"></p>
+<p>图中A提取固定特征，B根据统计量调整特征坐标，C学习对初始分数的修正，D在收到审核标签后更新模型与贡献开关。图中的归一化初始分数 \(f_0\)，下文记为 \(g\)。</p>
+<h4 id="1-在冻结表示上学习判别修正">1. 在冻结表示上学习判别修正
+</h4><p>设冻结特征处理流程输出 \(z(x)\)，初始检测器经过固定尺度归一化后的分数为 \(g(x)\)。CUE学习一个线性修正：</p>
+\[
+f_t(x)=g(x)+z(x)^\top w_t+b_t
+\]<p>其中 \(w_t,b_t\) 随审核数据更新。视觉编码器和初始检测器保持固定，因此适应主要发生在特征空间中的统计估计与判别方向上。</p>
+<p>初始分数也被纳入统计建模。将视觉特征与初始分数拼接，得到：</p>
+\[
+u(x)=\begin{bmatrix}z(x)\\g(x)\end{bmatrix}
+\]<p>这样可以同时估计特征自身的变化，以及这些变化与旧检测分数之间的关系。</p>
+<h4 id="2-历史估计类内变化当前样本估计类别差异">2. 历史估计类内变化，当前样本估计类别差异
+</h4><p>每个审核窗口按真假类别分别保存三类统计量：</p>
+\[
+n,\qquad s=\sum_i u_i,\qquad Q=\sum_i u_i u_i^\top
+\]<p>它们分别是样本数、向量和与外积和。每个“窗口—类别”内部去均值后，散布矩阵为：</p>
+\[
+Q-\frac{ss^\top}{n}
+\]<p>汇总历史与当前窗口的散布矩阵，得到联合类内协方差 \(W\)。逐窗口去均值，使不同环境之间的均值偏移与每个环境内部的变化分开处理。</p>
+<p>当前审核样本则提供两类均值。用 \(\mu_z,\mu_g\) 表示真假均值的中点，用 \(c,c_g\) 表示两类均值差的一半，分别对应视觉特征与初始分数。</p>
+<p>因此，旧数据提供“哪些方向变化较大、哪些特征相互相关”的信息，当前样本决定“现在的真假差异朝哪个方向”。历史类别均值不会直接替代当前类别均值。</p>
+<h4 id="3-通过一个统计目标求解修正">3. 通过一个统计目标求解修正
+</h4><p>将当前类均值与汇总的类内协方差组合起来，构成拟合所用的矩模型。对于每类 \(K\) 个当前标签，原文式（4）采用正则化平方风险：</p>
+\[
+\mathcal L(w,b)
+=\widetilde{\mathbb E}
+\left[(y-g-z^\top w-b)^2\right]
++\alpha w^\top M_Bw,
+\qquad \alpha=\frac{\lambda}{2K}
+\]<p>这里 \(y\in\{-1,+1\}\)，\(M_B\) 是初始化时固定的正则矩阵。\(\widetilde{\mathbb E}\) 使用上述矩模型的统计量；平方风险只需要这些一阶、二阶统计量即可计算。</p>
+<p>先看允许在全部特征方向上修正的基本形式。将 \(W\) 分成视觉特征块 \(W_{zz}\) 和特征与旧分数的交叉协方差 \(W_{zg}\)，闭式解为：</p>
+\[
+\begin{aligned}
+B&=W_{zz}+cc^\top+\alpha M_B,\\
+h&=(1-c_g)c-W_{zg},\\
+w&=B^{-1}h,\qquad
+b=-\mu_g-\mu_z^\top w.
+\end{aligned}
+\]<p>这个解中，当前两类均值的差决定拟合目标，类内协方差调整不同特征方向的尺度，交叉协方差则描述视觉特征与旧分数怎样一起变化。收到新的审核样本后，更新这些统计量，就能重新求出线性修正。</p>
+<p>原文还将这一解写成坐标变换后的形式，相当于按正则化的类内协方差校准特征尺度。在允许全部方向修正时，这是同一判别函数的满秩坐标变换。</p>
+<p>每次拟合后，系统保存分类器及其支持集的特征分布描述。预测新批次时，先根据无标签特征找到分布最接近的支持集，再使用对应的分类器处理整批图像。这样，当类似的输入条件再次出现时，就能复用此前学到的规则。</p>
+<h4 id="4-对失效的固定贡献进行暂停与恢复">4. 对失效的固定贡献进行暂停与恢复
+</h4><p>除了核心分数，系统还可以保留一些单独控制的判别贡献 \(\psi_j(x)\)。每项贡献由固定的痕迹检测器和固定权重构成，开关 \(\gamma_{j,t}\in\{0,1\}\) 决定当前是否使用它。</p>
+<p>收到新审核批次后，先按其特征分布选择一个已有分类器并固定，比较开启和关闭某项贡献时的二元交叉熵。控制器结合累计收益的置信度与误报变化，决定继续启用、进入休眠，或在条件恢复后重新启用。</p>
+<p>休眠时保留痕迹检测器及其权重，只停止该项贡献进入分数。为了使这个开关有效，自适应修正空间会排除受单独控制的痕迹方向，避免线性修正再次引入已经暂停的贡献。</p>
+<h4 id="5-从统计中移除指定历史窗口">5. 从统计中移除指定历史窗口
+</h4><p>窗口统计支持加减。需要移除某段历史时，可以减去该窗口对应的统计量，重新估计协方差与分类器，并使依赖该窗口的已存分类器等状态失效。</p>
+<p>这个操作改变核心分类器所依据的历史数据；贡献休眠则保留固定贡献、暂时停止使用。两种机制分别对应“移除一段历史的统计作用”和“保留一种能力等待复用”。冻结编码器与初始化仍作为共享基础保留。</p>
+<hr>
+<h3 id="简单算法展示-1">简单算法展示
+</h3><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">算法：CUE的一次持续更新
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">已有状态：冻结编码器、初始检测器、历史统计、已存分类器及描述、贡献开关
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">1. 按查询批次的特征分布选择已有分类器，再预测图像
+</span></span><span class="line"><span class="cl">2. 接收独立审核批次中的少量已验证真假标签
+</span></span><span class="line"><span class="cl">3. 为审核批次选择已有分类器并固定，比较各贡献开启/关闭时的损失
+</span></span><span class="line"><span class="cl">   根据收益置信度与误报变化，更新贡献开关
+</span></span><span class="line"><span class="cl">4. 将上一当前窗口移入历史，安装新的当前窗口
+</span></span><span class="line"><span class="cl">   每个观测只计入一个窗口
+</span></span><span class="line"><span class="cl">5. 按窗口和类别更新样本数、向量和、外积和
+</span></span><span class="line"><span class="cl">6. 用历史与当前统计估计类内协方差W
+</span></span><span class="line"><span class="cl">   仅用当前样本估计两类均值及差异
+</span></span><span class="line"><span class="cl">7. 在允许的修正方向上求解正则化平方风险，更新w、b
+</span></span><span class="line"><span class="cl">   保存新分类器及其支持集的特征分布描述
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">若指定历史窗口需要移除：减去其统计量，并重新构建相关分类器
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>先审核贡献、再拟合新分类器，使控制器评价的是旧规则在新数据上的表现。查询样本与审核样本也保持分离，更新后的检测能力由独立查询集测量。</p>
+<hr>
+<h3 id="实验-3">实验
+</h3><p><strong>主实验数据集：</strong> 标准检测实验使用UFD、GenImage、AIGC-DB、AIGIBench、WildFake和Chameleon六套图像取证基准，比较模型区分真实与伪造图像的能力。作者围绕这些数据组织了32种测试环境，覆盖图像来源与处理方式已见或未见的四种组合。持续实验还加入RRDataset中的多平台传播与重新数字化场景，检查图像经过传播和再次采集后，检测器能否适应新条件并保留旧条件下的能力。</p>
+<h4 id="基础检测器与少样本适应">基础检测器与少样本适应
+</h4><p>正文Table 1比较22个已有检测器与CUE。CUE的zero-shot直接使用冻结的Community Forensics（CF）；few-shot在同一CF表示上进行原型／核适应，每个基准使用16张真图和16张假图，模型选择也包含在这32个标签内。</p>
+<p>下面摘出CUE的两列结果。数值为AUROC（%），衡量真假样本分数的排序区分能力，越高越好：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>基准</th>
+					<th style="text-align: right">Zero-shot：冻结CF</th>
+					<th style="text-align: right">Few-shot：CF原型／核适应</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>UFD</td>
+					<td style="text-align: right">97.6</td>
+					<td style="text-align: right"><strong>98.4</strong></td>
+			</tr>
+			<tr>
+					<td>GenImage</td>
+					<td style="text-align: right">98.9</td>
+					<td style="text-align: right">98.9</td>
+			</tr>
+			<tr>
+					<td>AIGC-DB</td>
+					<td style="text-align: right">99.1</td>
+					<td style="text-align: right">99.1</td>
+			</tr>
+			<tr>
+					<td>AIGIBench</td>
+					<td style="text-align: right">96.0</td>
+					<td style="text-align: right"><strong>96.7</strong></td>
+			</tr>
+			<tr>
+					<td>WildFake</td>
+					<td style="text-align: right">99.4</td>
+					<td style="text-align: right">99.4</td>
+			</tr>
+			<tr>
+					<td>Chameleon</td>
+					<td style="text-align: right">92.6</td>
+					<td style="text-align: right"><strong>93.7</strong></td>
+			</tr>
+	</tbody>
+</table></div>
+<p>CF本身已经提供了较强的起点，加入少量标签后，UFD、AIGIBench和Chameleon进一步改善。Chameleon提高1.1个百分点，是这组比较中变化最大的一项；其余三个基准在表中保留一位小数的精度下基本不变。</p>
+<p>Few-shot在四个基准上第一或并列第一，在另外两个上第二：UFD略低于GAPL的98.5，GenImage低于D3的99.6。这张表对应CF原型／核适应，前面介绍的联合矩统计更新则用于下面的历史复用实验。</p>
+<h4 id="相同当前标签预算下历史统计是否有用">相同当前标签预算下，历史统计是否有用
+</h4><p>正文第5.2节使用DINOv2特征和前述联合矩目标，固定当前支持集、初始化、校准与贡献控制，比较没有额外历史窗口和增加256个历史标签两种配置。实验覆盖四种条件、每类1至128个当前标签的八档预算。</p>
+<p>加入历史统计后，归一化AUROC–\(\log_2 K\)曲线下面积平均提高1.66个百分点，配对95%置信区间为1.36–1.99个百分点。这个指标汇总不同标注预算下的表现：在当前标签相同的条件下，复用过去的数据改善了新任务的学习。历史标签的成本发生在此前，后续任务可以继续利用这些观测。</p>
+<h4 id="持续适应之后还能保留多少旧任务能力">持续适应之后，还能保留多少旧任务能力
+</h4><p>正文Table 2考察12种条件依次到达的持续学习过程，分别采用“生成器变化优先”和“传播变化优先”两种顺序。每次审核提供64张真图和64张假图。CUE采用DINOv2-L特征与图像统计，保存适应后的分类器，并根据查询批次选择已有分类器。</p>
+<p>下面选取表中的五种方法，每格斜杠前后分别对应生成器优先与传播优先，数值均在整段学习结束后计算：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>方法</th>
+					<th style="text-align: right">全部条件合并AUROC（%）↑</th>
+					<th style="text-align: right">初始条件AUROC（%）↑</th>
+					<th style="text-align: right">最大性能回落（百分点）↓</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>冻结模型</td>
+					<td style="text-align: right">76.7 / 76.7</td>
+					<td style="text-align: right">96.9 / 96.9</td>
+					<td style="text-align: right"><strong>0.0 / 0.0</strong></td>
+			</tr>
+			<tr>
+					<td>持续微调</td>
+					<td style="text-align: right">82.6 / 82.2</td>
+					<td style="text-align: right">94.0 / 92.6</td>
+					<td style="text-align: right">5.9 / 4.6</td>
+			</tr>
+			<tr>
+					<td>SLDA</td>
+					<td style="text-align: right">82.9 / 82.9</td>
+					<td style="text-align: right">96.6 / 96.6</td>
+					<td style="text-align: right">0.2 / 2.4</td>
+			</tr>
+			<tr>
+					<td>冻结SigLIP 2＋更新线性分类头</td>
+					<td style="text-align: right">93.2 / 93.0</td>
+					<td style="text-align: right"><strong>99.1 / 99.2</strong></td>
+					<td style="text-align: right">2.0 / 2.4</td>
+			</tr>
+			<tr>
+					<td>CUE分类器存储与选择版本</td>
+					<td style="text-align: right"><strong>94.3 / 94.3</strong></td>
+					<td style="text-align: right">96.9 / 96.9</td>
+					<td style="text-align: right"><strong>0.0 / 0.0</strong></td>
+			</tr>
+	</tbody>
+</table></div>
+<p>合并AUROC在全部条件的查询样本上统一计算；最大性能回落则比较每个条件刚接受审核适应时与整段学习结束时的AUROC，取下降最多的一项。</p>
+<p>冻结模型没有性能回落，但合并AUROC只有76.7%，说明保持旧模型也会错过新条件。持续微调提高了整体检测能力，却降低了初始条件的表现。CUE在两种顺序下均达到94.3%的合并AUROC，同时保持初始条件的96.9%。SigLIP 2在初始条件上更好，CUE则在全部条件的合并评价上更高；两者使用的编码器不同。</p>
+<p>这组结果对应分类器存储与选择的参考实现，展示了适应新条件与复用旧规则的效果。</p>
+<h4 id="旧贡献何时应该暂停又为何需要恢复">旧贡献何时应该暂停，又为何需要恢复
+</h4><p>独立的贡献控制实验检验固定分数项的启用策略。原文Figure 6在同一批256张真实图像和256张伪造图像上，以固定阈值比较截图条件下的结果：暂停已经有害的贡献后，平衡错误率从97.1%降到22.9%。</p>
+<p>当先前条件再次出现，永久删除又会损失复用机会。在编辑条件恢复的实验中，永久删除策略的错误率为49.4%，CUE恢复贡献后为2.7%。</p>
+<p>同一条线索可能在截图后误导判断，又在原有编辑条件恢复后重新有用。因此，CUE暂停它对分数的贡献，同时保留检测器和权重，等它再次有效时重新启用。</p>
+<hr>
+<h3 id="阅读思考-3">阅读思考
+</h3><p><strong>历史经验可以保留为统计结构。</strong> 旧模型的输出只表达过去怎样分类，特征统计还描述了过去观察到哪些变化。将这部分信息保留下来，可以为未来任务提供更丰富的学习基础。</p>
+<p><strong>复用旧数据时，可以重新学习怎样分类。</strong> CUE用历史数据估计同一类别内特征怎样变化，用当前标签估计现在两类之间的差异。这样，旧数据仍能帮助估计统计量，新的分类方向则由当前任务决定。</p>
+<p><strong>暂时停用和移除历史，解决的是不同问题。</strong> 某条线索失效后可以先休眠，条件恢复后再启用；某段历史不应继续参与拟合时，则从统计量中减去对应窗口。区分这两种操作，才能决定哪些信息要保留等待复用，哪些信息应退出当前计算。</p>
+<p>论文的收益也取决于冻结表示中已经包含哪些可用线索。线性统计更新擅长重新组织这些信息；当新的真假差异需要新的视觉特征时，进一步更新表示仍是值得研究的方向。</p>
+<hr>
+<h2 id="四篇文章的联系">四篇文章的联系
+</h2><div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>维度</th>
+					<th>小说预训练研究</th>
+					<th>Trajectory Matching</th>
+					<th>AmorphBench</th>
+					<th>CUE</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>主要改变</td>
+					<td>训练数据的来源与组成</td>
+					<td>动作空间与训练条件</td>
+					<td>评价对象与指标体系</td>
+					<td>历史统计的复用与判别规则的更新</td>
+			</tr>
+			<tr>
+					<td>核心问题</td>
+					<td>哪类数据支持哪种能力</td>
+					<td>如何学习结构化合法动作</td>
+					<td>统计相似能否对应实际任务质量</td>
+					<td>哪些历史信息有利于未来适应</td>
+			</tr>
+			<tr>
+					<td>关键设计</td>
+					<td>固定预算的数据替换实验</td>
+					<td>合法轨迹上的闭式条件速率</td>
+					<td>多维评价与参考分布自然波动</td>
+					<td>历史类内统计、当前类差与可恢复贡献</td>
+			</tr>
+			<tr>
+					<td>需要分别观察</td>
+					<td>写作能力、一般能力、来源追踪</td>
+					<td>有效性、分布匹配、覆盖与成本</td>
+					<td>样本质量、覆盖、有效率与后处理代价</td>
+					<td>当前检测能力、历史标注成本与贡献使用状态</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>第一篇通过固定预算的数据替换，说明小说的收益主要体现在哪些能力上。第二篇把部分结构约束写进动作，让模型在生成过程中就遵守这些规则。第三篇接着追问：即使样本通过基本检查、统计指标也很好，是否已经满足实际用途？第四篇则提醒我们，过去有用的信息在环境变化后可能需要换一种用法，旧分类器也未必保存了未来需要的全部信息。</p>
+<p>读完这四篇，判断一个模型好不好，可以多追问几步：哪些数据带来了收益，哪些约束已经写进生成过程，指标提升是否改善了实际用途，以及条件变化后哪些经验还能继续使用。</p>
+
+</section>
+
+
+    <footer class="article-meta article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/">大语言模型</a>
+        
+            <a href="/tags/%E6%B5%81%E5%8C%B9%E9%85%8D/">流匹配</a>
+        
+            <a href="/tags/%E6%9D%90%E6%96%99%E7%94%9F%E6%88%90/">材料生成</a>
+        
+            <a href="/tags/%E6%8C%81%E7%BB%AD%E5%AD%A6%E4%B9%A0/">持续学习</a>
+        
+            <a href="/tags/%E5%9B%BE%E5%83%8F%E5%8F%96%E8%AF%81/">图像取证</a>
+        
+            <a href="/tags/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/">论文阅读</a>
+        
+    </section>
+
+
+    </footer>
+
+
+    
+        <link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI&#43;WdtXRGWt2kTvGFasHpSy3SV"crossorigin="anonymous"
+            ><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG&#43;vnGctmUb0ZY0l8"crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"integrity="sha384-&#43;VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4&#43;/RRE05"crossorigin="anonymous"
+                defer
+                >
+            </script><script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const elementsToRender = [".main-article", ".widget--toc"];
+
+        elementsToRender.forEach(selector => {
+            const element = document.querySelector(selector);
+            if (element) {
+                renderMathInElement(element, {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "$", right: "$", display: false },
+                        { left: "\\(", right: "\\)", display: false },
+                        { left: "\\[", right: "\\]", display: true }
+                    ],
+                    ignoredClasses: ["gist"]
+                });
+            }
+        });
+    });
+</script>
+    
+</article>
+
+    
+
+    
+
+<aside>
+    <h2 class="section-title"></h2>
+    <div class="subsection-list">
+        <div class="article-list--tile">
+            
+                
+<article class="">
+    <a href="/post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB18%E5%88%86%E6%8A%98%E6%95%99%E5%B8%88%E7%90%86%E8%AE%BA%E6%9D%A5%E6%BA%90%E6%8E%A2%E7%B4%A2/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">论文阅读18:分折教师理论来源探索</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB17/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">论文阅读17</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BBgraphcpd/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">论文阅读：GraphCPD</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%E5%8D%81%E4%BA%94/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post 论文阅读十五" height="150" loading="lazy" src="/post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%E5%8D%81%E4%BA%94/cover_hu_3cebe784583ead6e.jpg" srcset="/post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%E5%8D%81%E4%BA%94/cover_hu_3cebe784583ead6e.jpg 1x, /post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%E5%8D%81%E4%BA%94/cover_hu_8491e86c8bc2ef64.jpg 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #3a3a2980 0%, #b9bfd5C0 100%);">
+            <h2 class="article-title">论文阅读十五</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB14/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post 论文阅读14" height="150" loading="lazy" src="/post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB14/cover_hu_bb75b1b267b62144.jpg" srcset="/post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB14/cover_hu_bb75b1b267b62144.jpg 1x, /post/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB14/cover_hu_60b485cb7bdeb561.jpg 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #c0c1cc80 0%, #403238C0 100%);">
+            <h2 class="article-title">论文阅读14</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+        2026 0Ishtar0
+    </section>
+    
+    <section class="powerby">
+         <br />
+        
+    </section>
+</footer>
+
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+
+    
+
+            </main>
+        </div>
+        
+<script type="text/javascript" src="/ts/main.a09d4331ced29e6748a24e8d263cb98f725b5d6e3f4570f34836e36669e62e09.js" defer></script>
+
+
+    </body>
+</html>
